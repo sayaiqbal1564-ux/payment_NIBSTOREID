@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran E-Wallet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, #2575fc, #6a11cb);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .payment-methods {
+            padding: 30px;
+        }
+        
+        .payment-title {
+            font-size: 22px;
+            margin-bottom: 25px;
+            text-align: center;
+            color: #333;
+            position: relative;
+        }
+        
+        .payment-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #2575fc, #6a11cb);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+        
+        .payment-option {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            border: 2px solid #eaeaea;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .payment-option:hover {
+            border-color: #2575fc;
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .payment-logo {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 10px;
+            margin-right: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .dana {
+            background-color: #108ee9;
+        }
+        
+        .gopay {
+            background-color: #00aa13;
+        }
+        
+        .bca {
+            background-color: #0065b3;
+        }
+        
+        .qris {
+            background: linear-gradient(to right, #ff6b6b, #ffa500);
+        }
+        
+        .payment-details {
+            flex: 1;
+        }
+        
+        .payment-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .payment-number {
+            font-size: 16px;
+            color: #555;
+            word-break: break-all;
+        }
+        
+        .copy-btn {
+            background: linear-gradient(to right, #2575fc, #6a11cb);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .copy-btn:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+        
+        .testimonial-section {
+            background-color: #f8f9fa;
+            padding: 25px 30px;
+            text-align: center;
+            border-top: 1px solid #eaeaea;
+        }
+        
+        .testimonial-title {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .testimonial-btn {
+            display: inline-block;
+            background: linear-gradient(to right, #25d366, #128c7e);
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .testimonial-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .instructions {
+            padding: 20px 30px;
+            background-color: #f0f7ff;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .instructions h3 {
+            color: #2575fc;
+            margin-bottom: 10px;
+        }
+        
+        .instructions ol {
+            margin-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        
+        @media (max-width: 600px) {
+            .payment-option {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .payment-logo {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .payment-details {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Pembayaran E-Wallet</h1>
+            <p>Pilih metode pembayaran yang Anda inginkan</p>
+        </header>
+        
+        <div class="payment-methods">
+            <h2 class="payment-title">Metode Pembayaran</h2>
+            
+            <div class="payment-option">
+                <div class="payment-logo dana">DANA</div>
+                <div class="payment-details">
+                    <div class="payment-name">DANA</div>
+                    <div class="payment-number">085852069786</div>
+                </div>
+                <button class="copy-btn" data-number="085852069786">Salin</button>
+            </div>
+            
+            <div class="payment-option">
+                <div class="payment-logo gopay">GOPAY</div>
+                <div class="payment-details">
+                    <div class="payment-name">Gopay</div>
+                    <div class="payment-number">085852069786</div>
+                </div>
+                <button class="copy-btn" data-number="085852069786">Salin</button>
+            </div>
+            
+            <div class="payment-option">
+                <div class="payment-logo bca">BCA</div>
+                <div class="payment-details">
+                    <div class="payment-name">Bank BCA</div>
+                    <div class="payment-number">0482313319</div>
+                </div>
+                <button class="copy-btn" data-number="0482313319">Salin</button>
+            </div>
+            
+            <div class="payment-option">
+                <div class="payment-logo qris">QRIS</div>
+                <div class="payment-details">
+                    <div class="payment-name">QRIS</div>
+                    <div class="payment-number">Scan kode QR untuk pembayaran</div>
+                </div>
+                <button class="copy-btn" data-link="https://files.catbox.moe/fa218v.jpg">Lihat QR</button>
+            </div>
+            
+            <div class="instructions">
+                <h3>Petunjuk Pembayaran:</h3>
+                <ol>
+                    <li>Pilih metode pembayaran yang diinginkan</li>
+                    <li>Salin nomor atau scan kode QR</li>
+                    <li>Lakukan pembayaran sesuai nominal yang diminta</li>
+                    <li>Simpan bukti pembayaran Anda</li>
+                    <li>Konfirmasi pembayaran melalui WhatsApp</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="testimonial-section">
+            <h3 class="testimonial-title">Lihat Testimoni Pembeli</h3>
+            <a href="https://whatsapp.com/channel/0029VbAhmSk2f3EPHkiiq91Z" target="_blank" class="testimonial-btn">
+                Channel Testimoni WhatsApp
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Fungsi untuk menyalin nomor ke clipboard
+        document.querySelectorAll('.copy-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const number = this.getAttribute('data-number');
+                const link = this.getAttribute('data-link');
+                
+                if (number) {
+                    // Salin nomor ke clipboard
+                    navigator.clipboard.writeText(number).then(() => {
+                        const originalText = this.textContent;
+                        this.textContent = 'Tersalin!';
+                        setTimeout(() => {
+                            this.textContent = originalText;
+                        }, 2000);
+                    });
+                } else if (link) {
+                    // Buka gambar QR di tab baru
+                    window.open(link, '_blank');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
